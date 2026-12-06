@@ -1,0 +1,282 @@
+/* ========== 1. BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "IM Fell English", Georgia, serif;
+  background-color: #f4ead4;
+  color: #2b1d0e;
+  line-height: 1.6;
+}
+
+/* ========== 2. MENU ========== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.navegacao {
+  position: relative; /* o .menu se posiciona em relação a ele */
+  padding: 0.5rem;
+}
+
+.menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: fit-content;
+  padding: 10px;
+  cursor: pointer;
+  background: rgba(250, 235, 215, 0.85); /* "chip" para o ícone aparecer sobre imagens */
+  border-radius: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: black;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: antiquewhite;
+  list-style: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.menu a {
+  display: block;
+  padding: 1rem;
+  color: #111111;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus {
+  background: #333;
+  color: #fff;
+  outline: none;
+}
+
+.menu-toggle:checked ~ .menu {
+  max-height: 500px;
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle:checked ~ .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle:checked ~ .hamburger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.menu-toggle:focus-visible ~ .hamburger {
+  outline: 2px solid black;
+  outline-offset: 4px;
+}
+
+/* ========== 3. SEÇÃO INICIAL ========== */
+#inicial {
+  width: 100%;                        /* NOVO: corrige o celular */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1892 / 820;
+  min-height: 420px;
+  padding: 0 5% 6% 38%;
+  text-align: center;
+  background: url("../imagens/img_introducao.png") center bottom / cover no-repeat;
+  background-color: #f4ead4;          /* bege do hero */
+  background-blend-mode: darken;      /* NOVO: a faixa branca vira bege */
+}
+
+#inicial h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5.5vw, 5rem);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+}
+/* ========== 4. APRESENTAÇÃO ========== */
+#apresentacao {
+  position: relative;
+  margin-top: -2px;        /* NOVO: cobre a linha da emenda */
+  /* sem background: o fundo antigo tampava a emenda */
+}
+
+#apresentacao > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: darken;  /* era multiply */
+}
+
+/* degradê preto na base, para emendar com a seção de história */
+#apresentacao::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(to bottom, transparent, #000);
+  pointer-events: none;
+}
+
+/* a carta: texto real sobre papel feito em CSS */
+.nota {
+  position: absolute;
+  z-index: 2;                          /* acima do degradê */
+  top: 14%;
+  left: 7%;
+  width: 34%;
+  padding: 4% 3.5% 4.5%;
+  font-size: clamp(0.65rem, 1.15vw, 1.4rem);
+  line-height: 1.5;
+  text-align: center;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* o papel, com borda irregular */
+.nota::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 30% 20%, #f3dfae, #e2c28a 75%, #d4b074);
+  clip-path: polygon(0 3%, 6% 0, 14% 2%, 25% 0, 38% 2%, 52% 0, 66% 2%, 80% 0,
+    92% 2%, 100% 0, 99% 25%, 100% 50%, 98% 75%, 100% 100%, 88% 98%, 74% 100%,
+    60% 98%, 45% 100%, 30% 98%, 15% 100%, 4% 98%, 0 100%, 2% 70%, 0 45%, 2% 20%);
+}
+
+/* a fita adesiva */
+.nota::after {
+  content: "";
+  position: absolute;
+  top: -3%;
+  left: -4%;
+  width: 38%;
+  height: 7%;
+  background: rgba(235, 225, 195, 0.85);
+  transform: rotate(-12deg);
+}
+
+.nota h2 {
+  font-size: 1.1em;
+  margin-bottom: 0.6em;
+}
+/* ========== 5. HISTÓRIA ========== */
+#historia {
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 16rem 5% 4rem; /* o topo grande deixa o texto abaixo do degradê preto */
+  text-align: center;
+background:
+    linear-gradient(to bottom, #000 0, transparent 250px),
+    radial-gradient(ellipse at 30% 20%, #f0dfb8, #d9bd83 70%, #c4a56a);
+}
+
+.coluna {
+  position: relative;
+  z-index: 1; /* mantém o texto acima da mancha de café */
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.subcolunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.coluna img {
+  display: block;
+  width: 85%;
+  align-self: flex-end;   /* a .coluna é flex em coluna: isso cola a foto à direita */
+  height: auto;
+  margin: 1rem 0;
+  transform: rotate(-2deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+#historia h2,
+#historia h3 {
+  font-size: 1.1em;   /* era 1.1rem; com "em" o título acompanha o texto */
+  margin-bottom: 0.5rem;
+}
+
+/* ========== 6. RODAPÉ ========== */
+footer {
+  min-height: 300px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4rem 1rem 2rem;
+  background: linear-gradient(to bottom, #f5ead3 0%, #000 100%);
+  color: #fff;
+  text-align: center;
+}
+
+/* ========== 7. CELULAR ========== */
+@media (max-width: 768px) {
+  #historia,
+  .subcolunas {
+    grid-template-columns: 1fr;
+  }
+
+ #inicial {
+    padding-left: 5%;
+    background-position: 70% bottom; /* mostra mais da pintura */
+  }
+  .coluna img {
+    width: 100%;
+    align-self: center;
+  }
+}
+@media (max-width: 900px) {
+  .nota {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 88%;
+    margin: -6% auto 0;
+    padding: 2rem 1.5rem;
+    font-size: 1rem;
+    transform: rotate(2deg);
+  }
+}
