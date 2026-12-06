@@ -1,4 +1,4 @@
-/* ========== 1. BASE ========== */
+
 * {
   margin: 0;
   padding: 0;
@@ -16,7 +16,6 @@ body {
   line-height: 1.6;
 }
 
-/* ========== 2. MENU ========== */
 header {
   position: fixed;
   top: 0;
@@ -26,7 +25,7 @@ header {
 }
 
 .navegacao {
-  position: relative; /* o .menu se posiciona em relação a ele */
+  position: relative;
   padding: 0.5rem;
 }
 
@@ -45,7 +44,7 @@ header {
   width: fit-content;
   padding: 10px;
   cursor: pointer;
-  background: rgba(250, 235, 215, 0.85); /* "chip" para o ícone aparecer sobre imagens */
+  background: rgba(250, 235, 215, 0.85); 
   border-radius: 8px;
 }
 
@@ -104,9 +103,8 @@ header {
   outline-offset: 4px;
 }
 
-/* ========== 3. SEÇÃO INICIAL ========== */
 #inicial {
-  width: 100%;                        /* NOVO: corrige o celular */
+  width: 100%;                       
   display: flex;
   justify-content: center;
   align-items: center;
@@ -115,8 +113,8 @@ header {
   padding: 0 5% 6% 38%;
   text-align: center;
   background: url("../imagens/img_introducao.png") center bottom / cover no-repeat;
-  background-color: #f4ead4;          /* bege do hero */
-  background-blend-mode: darken;      /* NOVO: a faixa branca vira bege */
+  background-color: #f4ead4;          
+  background-blend-mode: darken;     
 }
 
 #inicial h1 {
@@ -126,21 +124,19 @@ header {
   color: #fff;
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
 }
-/* ========== 4. APRESENTAÇÃO ========== */
+
 #apresentacao {
   position: relative;
-  margin-top: -2px;        /* NOVO: cobre a linha da emenda */
-  /* sem background: o fundo antigo tampava a emenda */
+  margin-top: -2px;        
 }
 
 #apresentacao > img {
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: darken;  /* era multiply */
+  mix-blend-mode: darken;  
 }
 
-/* degradê preto na base, para emendar com a seção de história */
 #apresentacao::after {
   content: "";
   position: absolute;
@@ -152,10 +148,9 @@ header {
   pointer-events: none;
 }
 
-/* a carta: texto real sobre papel feito em CSS */
 .nota {
   position: absolute;
-  z-index: 2;                          /* acima do degradê */
+  z-index: 2;                          
   top: 14%;
   left: 7%;
   width: 34%;
@@ -167,7 +162,6 @@ header {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
 
-/* o papel, com borda irregular */
 .nota::before {
   content: "";
   position: absolute;
@@ -179,7 +173,6 @@ header {
     60% 98%, 45% 100%, 30% 98%, 15% 100%, 4% 98%, 0 100%, 2% 70%, 0 45%, 2% 20%);
 }
 
-/* a fita adesiva */
 .nota::after {
   content: "";
   position: absolute;
@@ -195,14 +188,14 @@ header {
   font-size: 1.1em;
   margin-bottom: 0.6em;
 }
-/* ========== 5. HISTÓRIA ========== */
+
 #historia {
   font-size: clamp(1rem, 1.2vw, 1.4rem);
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
-  padding: 16rem 5% 4rem; /* o topo grande deixa o texto abaixo do degradê preto */
+  padding: 16rem 5% 4rem; 
   text-align: center;
 background:
     linear-gradient(to bottom, #000 0, transparent 250px),
@@ -211,7 +204,7 @@ background:
 
 .coluna {
   position: relative;
-  z-index: 1; /* mantém o texto acima da mancha de café */
+  z-index: 1; 
   display: flex;
   flex-direction: column;
   gap: 3rem;
@@ -227,7 +220,7 @@ background:
 .coluna img {
   display: block;
   width: 85%;
-  align-self: flex-end;   /* a .coluna é flex em coluna: isso cola a foto à direita */
+  align-self: flex-end;   
   height: auto;
   margin: 1rem 0;
   transform: rotate(-2deg);
@@ -236,11 +229,11 @@ background:
 
 #historia h2,
 #historia h3 {
-  font-size: 1.1em;   /* era 1.1rem; com "em" o título acompanha o texto */
+  font-size: 1.1em;   
   margin-bottom: 0.5rem;
 }
 
-/* ========== 6. RODAPÉ ========== */
+
 footer {
   min-height: 300px;
   display: flex;
@@ -252,7 +245,7 @@ footer {
   text-align: center;
 }
 
-/* ========== 7. CELULAR ========== */
+
 @media (max-width: 768px) {
   #historia,
   .subcolunas {
@@ -261,7 +254,7 @@ footer {
 
  #inicial {
     padding-left: 5%;
-    background-position: 70% bottom; /* mostra mais da pintura */
+    background-position: 70% bottom; 
   }
   .coluna img {
     width: 100%;
